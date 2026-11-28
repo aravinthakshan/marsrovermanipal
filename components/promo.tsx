@@ -26,16 +26,16 @@ export default function Promo() {
       <div className="fixed left-0 top-[-10vh] h-[120vh] w-full">
         <motion.div style={{ y }} className="relative h-full w-full will-change-transform">
           <Image
-            src="/site/rover-band.jpg"
-            alt="The rover crossing open desert during the University Rover Challenge"
+            src="/site/mars-terrain.jpg"
+            alt="Rendered Martian terrain with tall rust-red ridges"
             fill
             sizes="100vw"
             className="object-cover"
           />
-          <div aria-hidden className="absolute inset-0 bg-[#0b0908]/45" />
+          <div aria-hidden className="absolute inset-0 bg-[#0b0908]/5" />
         </motion.div>
       </div>
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-transparent to-[#0b0908]/70" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0908]/85 via-transparent via-45% to-[#0b0908]/40" />
 
       <div className="wrap relative z-10 flex h-full flex-col justify-between py-14 md:py-20">
         <p className="eyebrow flex items-center gap-3 text-ink-80">
