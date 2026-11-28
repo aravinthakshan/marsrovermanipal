@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import PageHeader from "@/components/page-header"
 import { motion } from "framer-motion"
 import { Mail, Users, Globe, Award } from "lucide-react"
 
@@ -55,32 +56,22 @@ const brochurePages = [
 
 export default function SponsorshipPage() {
   return (
-    <main className="bg-neutral-950 min-h-screen text-white">
+    <main className="bg-base min-h-screen text-ink">
       <Header />
 
-      {/* Hero Section */}
-      <div className="pt-32 pb-16 px-6 md:px-12">
-        <div className="max-w-6xl mx-auto text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl md:text-6xl font-bold mb-6 tracking-tight"
-          >
-            Partner With Us
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-lg text-neutral-400 max-w-3xl mx-auto leading-relaxed"
-          >
-            Mars Rover Manipal is a leading student project team of Manipal Academy of Higher Education. 
-            With each subsequent year, the team has built a better, more capable design with a better 
-            performance than the previous one.
-          </motion.p>
+      <PageHeader
+        eyebrow="Sponsorship"
+        title={<>Partner with <span className="text-mars">us.</span></>}
+        lead="Mars Rover Manipal is a leading student project team of Manipal Academy of Higher Education. Each year the team builds a more capable rover that outperforms the last."
+      >
+        <div className="flex flex-wrap gap-3">
+          <a href="mailto:marsrovermanipal@gmail.com" className="btn btn-light">
+            <Mail className="h-4 w-4" />
+            Email the team
+          </a>
+          <a href="#brochure" className="btn btn-ghost">View brochure</a>
         </div>
-      </div>
+      </PageHeader>
 
       {/* Team Image */}
       <motion.div
@@ -88,10 +79,10 @@ export default function SponsorshipPage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="px-6 md:px-12 mb-24"
+        className="pt-16 md:pt-24 mb-24 md:mb-32"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="relative w-full aspect-video overflow-hidden rounded-lg border border-neutral-800">
+        <div className="wrap">
+          <div className="relative w-full aspect-video overflow-hidden rounded-[10px] border border-line">
             <Image
               src="/brochure/team.jpg"
               alt="Mars Rover Manipal Team"
@@ -104,8 +95,8 @@ export default function SponsorshipPage() {
       </motion.div>
 
       {/* Why Sponsor Section */}
-      <div className="px-6 md:px-12 pb-24">
-        <div className="max-w-6xl mx-auto">
+      <div className="pb-24 md:pb-32">
+        <div className="wrap">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -113,8 +104,8 @@ export default function SponsorshipPage() {
             transition={{ duration: 0.8 }}
             className="mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Why Sponsor Us?</h2>
-            <p className="text-neutral-400 text-center max-w-2xl mx-auto">
+            <h2 className="h-section mb-4">Why sponsor us?</h2>
+            <p className="lead max-w-2xl">
               Your investment allows us to further our research into autonomous robotics and space exploration.
             </p>
           </motion.div>
@@ -127,14 +118,14 @@ export default function SponsorshipPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="flex gap-6 p-6 bg-neutral-900 border border-neutral-800 rounded-lg hover:border-neutral-700 transition-colors"
+                className="card flex gap-5 p-7"
               >
                 <div className="flex-shrink-0">
-                  <benefit.icon className="w-8 h-8 text-yellow-400" />
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-mars-line bg-mars-soft"><benefit.icon className="w-[18px] h-[18px] text-mars" /></span>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-white mb-2">{benefit.title}</h3>
-                  <p className="text-neutral-400">{benefit.description}</p>
+                  <h3 className="text-[19px] font-medium text-ink mb-2">{benefit.title}</h3>
+                  <p className="text-ink-60">{benefit.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -150,7 +141,7 @@ export default function SponsorshipPage() {
               className="flex flex-col md:flex-row gap-8 items-center"
             >
               <div className="w-full md:w-1/2">
-                <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-800">
+                <div className="relative aspect-video rounded-[10px] overflow-hidden border border-line">
                   <Image
                     src="/photos20/PCB Power.webp"
                     alt="PCB Power Sponsorship"
@@ -160,7 +151,7 @@ export default function SponsorshipPage() {
                 </div>
               </div>
               <div className="w-full md:w-1/2">
-                <p className="text-lg text-neutral-300 leading-relaxed">
+                <p className="font-serif text-[22px] md:text-[26px] leading-[1.35] tracking-[-0.01em] text-ink-80 text-pretty">
                   Sponsoring a team like us goes a long way in ensuring the Corporate Social Responsibility 
                   for your company. When you invest in us, you invest in the future of education. An autonomous 
                   rover can open doors to a large number of possibilities, ranging from disaster management 
@@ -177,7 +168,7 @@ export default function SponsorshipPage() {
               className="flex flex-col md:flex-row-reverse gap-8 items-center"
             >
               <div className="w-full md:w-1/2">
-                <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-800">
+                <div className="relative aspect-video rounded-[10px] overflow-hidden border border-line">
                   <Image
                     src="/Sponsorship/tushaar_wsu.webp"
                     alt="Team at Competition"
@@ -187,7 +178,7 @@ export default function SponsorshipPage() {
                 </div>
               </div>
               <div className="w-full md:w-1/2">
-                <p className="text-lg text-neutral-300 leading-relaxed">
+                <p className="font-serif text-[22px] md:text-[26px] leading-[1.35] tracking-[-0.01em] text-ink-80 text-pretty">
                   Home to about 20,000 students from all parts of the world, very few colleges provide diversity, 
                   as Manipal Academy of Higher Education does. Joining our family of sponsors provides your company 
                   exposure to all of these students. Your company will come in direct contact with innovative and 
@@ -200,22 +191,22 @@ export default function SponsorshipPage() {
       </div>
 
       {/* Current Sponsors */}
-      <div className="px-6 md:px-12 pb-24 bg-neutral-900/50">
-        <div className="max-w-6xl mx-auto py-16">
+      <div className="mb-24 md:mb-32 border-y border-line bg-raised">
+        <div className="wrap py-20 md:py-28">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            className="mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Sponsors</h2>
-            <p className="text-neutral-400">
+            <h2 className="h-section mb-4">Our sponsors</h2>
+            <p className="lead">
               We are grateful to our sponsors who make our work possible.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {sponsors.map((sponsor, index) => (
               <motion.div
                 key={index}
@@ -223,7 +214,7 @@ export default function SponsorshipPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="bg-white rounded-lg p-6 flex items-center justify-center aspect-square hover:shadow-lg hover:shadow-white/10 transition-shadow"
+                className="bg-[#f2ebe4] rounded-[10px] p-6 flex items-center justify-center aspect-[4/3] transition-transform duration-500 ease-out hover:-translate-y-1"
               >
                 <div className="relative w-full h-full">
                   <Image
@@ -240,17 +231,17 @@ export default function SponsorshipPage() {
       </div>
 
       {/* Brochure Section */}
-      <div className="px-6 md:px-12 pb-24">
-        <div className="max-w-6xl mx-auto">
+      <div id="brochure" className="pb-24 md:pb-32 scroll-mt-24">
+        <div className="wrap">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            className="mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Brochure</h2>
-            <p className="text-neutral-400">
+            <h2 className="h-section mb-4">Our brochure</h2>
+            <p className="lead">
               Learn more about our team and what we do.
             </p>
           </motion.div>
@@ -263,7 +254,7 @@ export default function SponsorshipPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="relative aspect-[3/4] rounded-lg overflow-hidden border border-neutral-800 hover:border-neutral-600 transition-colors cursor-pointer"
+                className="relative aspect-[3/4] rounded-[10px] overflow-hidden border border-line hover:border-line-2 transition-colors cursor-pointer"
               >
                 <Image
                   src={page}
@@ -278,37 +269,37 @@ export default function SponsorshipPage() {
       </div>
 
       {/* Contact CTA */}
-      <div className="px-6 md:px-12 pb-24">
-        <div className="max-w-4xl mx-auto">
+      <div className="pb-24 md:pb-32">
+        <div className="wrap max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 rounded-2xl p-8 md:p-12 text-center"
+            className="bg-raised border border-mars-line rounded-[14px] p-8 md:p-14 text-center relative overflow-hidden"
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Interested in Sponsoring?</h2>
-            <p className="text-neutral-300 mb-8 max-w-xl mx-auto">
+            <h2 className="h-section !text-[clamp(26px,3vw,38px)] mb-4">Interested in Sponsoring?</h2>
+            <p className="text-ink-80 mb-8 max-w-xl mx-auto">
               Get in touch with us to learn more about sponsorship opportunities and how we can work together.
             </p>
             
             {/* Contact Details */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-black/30 rounded-lg p-4">
-                <p className="font-semibold text-white">Aarish Patel</p>
-                <a href="tel:+919769572334" className="text-yellow-400 hover:text-yellow-300 transition-colors">
+              <div className="rounded-[10px] border border-line bg-base p-5">
+                <p className="font-medium text-ink">Aarish Patel</p>
+                <a href="tel:+919769572334" className="text-mars hover:text-ink transition-colors">
                   +91 97695 72334
                 </a>
               </div>
-              <div className="bg-black/30 rounded-lg p-4">
-                <p className="font-semibold text-white">Kedar Pradeep Vetal</p>
-                <a href="tel:+919699975047" className="text-yellow-400 hover:text-yellow-300 transition-colors">
+              <div className="rounded-[10px] border border-line bg-base p-5">
+                <p className="font-medium text-ink">Kedar Pradeep Vetal</p>
+                <a href="tel:+919699975047" className="text-mars hover:text-ink transition-colors">
                   +91 96999 75047
                 </a>
               </div>
-              <div className="bg-black/30 rounded-lg p-4">
-                <p className="font-semibold text-white">Krishna Biranje</p>
-                <a href="tel:+916362384646" className="text-yellow-400 hover:text-yellow-300 transition-colors">
+              <div className="rounded-[10px] border border-line bg-base p-5">
+                <p className="font-medium text-ink">Krishna Biranje</p>
+                <a href="tel:+916362384646" className="text-mars hover:text-ink transition-colors">
                   +91 63623 84646
                 </a>
               </div>
@@ -316,7 +307,7 @@ export default function SponsorshipPage() {
 
             <a
               href="mailto:marsrovermanipal@gmail.com"
-              className="inline-flex items-center gap-2 bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-neutral-200 transition-colors"
+              className="btn btn-light"
             >
               <Mail className="w-5 h-5" />
               Email Us

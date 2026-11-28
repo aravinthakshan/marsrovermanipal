@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import PageHeader from "@/components/page-header"
 import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { Linkedin, Github, Globe } from "lucide-react"
@@ -94,9 +95,6 @@ async function fetchSheetData(sheetName: string): Promise<TeamMember[]> {
     const githubIdx = findColumnIndex(headers, "github")
     const websiteIdx = findColumnIndex(headers, "website", "others")
     
-    console.log("Sheet:", sheetName, "Headers:", headers)
-    console.log("Image column index:", imageIdx)
-    
     const data: TeamMember[] = []
     
     for (let i = 1; i < rows.length; i++) {
@@ -105,7 +103,6 @@ async function fetchSheetData(sheetName: string): Promise<TeamMember[]> {
       if (!name) continue // Skip empty rows
       
       const imageUrl = getValue(row, imageIdx)
-      console.log(`Row ${i} - Name: ${name}, Raw Image URL: ${imageUrl}`)
       
       const member: TeamMember = {
         name,
@@ -119,8 +116,6 @@ async function fetchSheetData(sheetName: string): Promise<TeamMember[]> {
         github: getValue(row, githubIdx),
         website: getValue(row, websiteIdx),
       }
-      
-      console.log(`Converted image URL: ${member.image}`)
       data.push(member)
     }
     
@@ -187,24 +182,27 @@ function TeamSection({ title, members, showDetails = false }: TeamSectionProps) 
   if (members.length === 0) return null
   
   return (
-    <section className="px-6 md:px-12 pb-24 max-w-7xl mx-auto">
+    <section className="wrap pt-16 md:pt-24">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center text-neutral-200 uppercase tracking-wider">{title}</h2>
+        <div className="mb-10 flex items-baseline justify-between gap-6 border-b border-line pb-5">
+          <h2 className="font-serif text-[32px] md:text-[44px] tracking-[-0.02em] leading-none">{title}</h2>
+          <span className="eyebrow tabular-nums">{String(members.length).padStart(2, "0")} members</span>
+        </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {members.map((member, index) => (
             <motion.div
               key={member.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="group relative w-full max-w-sm aspect-[3/4] overflow-hidden rounded-lg bg-neutral-900"
+              transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1], delay: (index % 4) * 0.06 }}
+              className="group relative w-full aspect-[3/4] overflow-hidden rounded-[10px] border border-line bg-raised"
             >
               <div className="absolute inset-0">
                 {member.image ? (
@@ -214,7 +212,7 @@ function TeamSection({ title, members, showDetails = false }: TeamSectionProps) 
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] grayscale-[35%] group-hover:grayscale-0"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
@@ -222,24 +220,24 @@ function TeamSection({ title, members, showDetails = false }: TeamSectionProps) 
                       src={member.image}
                       alt={member.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] grayscale-[35%] group-hover:grayscale-0"
                     />
                   )
                 ) : (
-                  <div className="w-full h-full bg-neutral-800 flex items-center justify-center">
-                    <span className="text-4xl text-neutral-600">{member.name.charAt(0)}</span>
+                  <div className="w-full h-full bg-[#1c1817] flex items-center justify-center">
+                    <span className="text-4xl text-ink-45">{member.name.charAt(0)}</span>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/25 to-transparent opacity-90 transition-opacity duration-300" />
               </div>
               
-              <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                <h3 className="font-serif text-[19px] sm:text-[23px] leading-tight tracking-[-0.015em] text-ink mb-1.5">{member.name}</h3>
                 {member.position && (
-                  <p className="text-sm text-neutral-300 font-medium tracking-wide uppercase">{member.position}</p>
+                  <p className="font-mono text-[10px] sm:text-[11px] leading-snug tracking-[0.12em] text-ink-60 uppercase">{member.position}</p>
                 )}
                 {showDetails && member.expertise && (
-                  <p className="text-xs text-neutral-400 mt-2 line-clamp-2">{member.expertise}</p>
+                  <p className="text-xs text-ink-60 mt-2 line-clamp-2">{member.expertise}</p>
                 )}
                 
                 {/* Social Links */}
@@ -249,7 +247,7 @@ function TeamSection({ title, members, showDetails = false }: TeamSectionProps) 
                       href={member.linkedin} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-neutral-400 hover:text-white transition-colors"
+                      className="text-ink-60 hover:text-ink transition-colors"
                     >
                       <Linkedin size={18} />
                     </a>
@@ -259,7 +257,7 @@ function TeamSection({ title, members, showDetails = false }: TeamSectionProps) 
                       href={member.github} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-neutral-400 hover:text-white transition-colors"
+                      className="text-ink-60 hover:text-ink transition-colors"
                     >
                       <Github size={18} />
                     </a>
@@ -269,7 +267,7 @@ function TeamSection({ title, members, showDetails = false }: TeamSectionProps) 
                       href={member.website} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-neutral-400 hover:text-white transition-colors"
+                      className="text-ink-60 hover:text-ink transition-colors"
                     >
                       <Globe size={18} />
                     </a>
@@ -313,24 +311,18 @@ export default function TeamPage() {
   }, [])
 
   return (
-    <main className="bg-neutral-950 min-h-screen text-white">
+    <main className="bg-base min-h-screen text-ink">
       <Header />
       
-      {/* Hero Section */}
-      <div className="pt-32 pb-16 px-6 md:px-12 text-center">
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-6xl font-bold mb-4 tracking-tight"
-        >
-          The Team
-        </motion.h1>
-      </div>
+      <PageHeader
+        eyebrow="The team"
+        title={<>The people behind <span className="text-mars">the rover.</span></>}
+        lead="Students from across MAHE's engineering and science programmes, working on mechanical design, electronics, autonomy, life science and research."
+      />
 
       {loading ? (
         <div className="flex justify-center items-center py-32">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-line-2 border-t-mars" aria-label="Loading team"></div>
         </div>
       ) : (
         <>
@@ -341,6 +333,7 @@ export default function TeamPage() {
         </>
       )}
 
+      <div className="h-24 md:h-32" />
       <Footer />
     </main>
   )

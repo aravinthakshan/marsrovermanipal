@@ -1,67 +1,62 @@
-"use client"
+import { ArrowUpRight } from "lucide-react"
+import Reveal from "./reveal"
+
+const articles = [
+  {
+    title: "MIT-MAHE team comes 3rd in 2nd edition of International Rover Design Challenge",
+    excerpt:
+      "A 30-member team of second and third-year engineering students designed rover parts around the conditions that would differ on Mars, scoring 530 points for their System Concept Review.",
+    date: "2021",
+    link: "https://navjeevanexpress.com/mit-mahe-team-comes-3rd-in-2nd-edition-of-international-rover-design-challenge/",
+    source: "Navjeevan Express",
+  },
+  {
+    title: "MIT students bag third place in rover design challenge",
+    excerpt:
+      "32 teams from 4 countries took part in IRDC 2021, conducted by The Mars Society South Asia. The Manipal team placed 3rd.",
+    date: "2021",
+    link: "https://www.thehindu.com/news/cities/Mangalore/mit-students-bag-third-place-in-rover-design-challenge/article36453386.ece",
+    source: "The Hindu",
+  },
+  {
+    title: "Mars Rover Manipal secures first place in Indian Rover Challenge 2018",
+    excerpt:
+      "The team won the Indian Rover Challenge 2018, showing its engineering and design strength in rover development for Mars exploration.",
+    date: "2018",
+    link: "https://timesofindia.indiatimes.com/city/mangaluru/mars-rover-manipal-secures-first-place-in-indian-rover-challenge-2018/articleshow/62495964.cms",
+    source: "The Times of India",
+  },
+]
 
 export default function News() {
-  const articles = [
-    {
-      id: 1,
-      title: "MIT-MAHE team comes 3rd in 2nd edition of International Rover Design Challenge",
-      excerpt: "Team Mars Rover Manipal had 30 members from 2nd and 3rd year engineering students who designed rover parts keeping in mind the various factors that would be different on Mars. The team scored 530 points for their System Concept Review submission.",
-      date: "2021",
-      link: "https://navjeevanexpress.com/mit-mahe-team-comes-3rd-in-2nd-edition-of-international-rover-design-challenge/",
-      source: "Navjeevan Express",
-    },
-    {
-      id: 2,
-      title: "MIT students bag third place in rover design challenge",
-      excerpt: "Manipal Institute of Technology (MIT) announced its student team stood 3rd in the second edition of the International Rover Design Challenge (IRDC) 2021. 32 teams from 4 countries participated in the IRDC conducted by The Mars Society South Asia (MSSA).",
-      date: "2021",
-      link: "https://www.thehindu.com/news/cities/Mangalore/mit-students-bag-third-place-in-rover-design-challenge/article36453386.ece",
-      source: "The Hindu",
-    },
-    {
-      id: 3,
-      title: "Mars Rover Manipal secures first place in Indian Rover Challenge 2018",
-      excerpt: "Mars Rover Manipal achieved first place in the Indian Rover Challenge 2018, showcasing exceptional engineering and design capabilities in rover development for Mars exploration missions.",
-      date: "2018",
-      link: "https://timesofindia.indiatimes.com/city/mangaluru/mars-rover-manipal-secures-first-place-in-indian-rover-challenge-2018/articleshow/62495964.cms",
-      source: "The Times of India",
-    },
-  ]
-
   return (
-    <section className="min-h-screen bg-black text-white py-20 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-16 text-center uppercase tracking-wide">
-          News
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {articles.map((article) => (
-            <a
-              key={article.id}
-              href={article.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block bg-neutral-900 border border-neutral-800 rounded-lg overflow-hidden hover:border-white transition-all duration-300 cursor-pointer"
-            >
-              <div className="p-6 md:p-8">
-                <div className="text-sm text-neutral-400 mb-3 uppercase tracking-wide">
-                  {article.date} • {article.source}
+    <section className="relative z-20 bg-base py-24 md:py-32">
+      <div className="wrap">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {articles.map((a, i) => (
+            <Reveal key={a.link} delay={0.07 * i}>
+              <a
+                href={a.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card group flex h-full flex-col p-7 md:p-8 hover:-translate-y-1"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="eyebrow">
+                    {a.source} · {a.date}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-ink-45 transition-all duration-500 ease-out group-hover:text-mars group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold mb-4 group-hover:text-neutral-300 transition-colors duration-300">
-                  {article.title}
+                <h3 className="mt-8 font-serif text-[24px] leading-[1.18] tracking-[-0.015em] text-balance">
+                  {a.title}
                 </h3>
-                <p className="text-neutral-400 text-sm md:text-base leading-relaxed">
-                  {article.excerpt}
-                </p>
-                <div className="mt-6 text-sm text-white group-hover:text-neutral-300 transition-colors duration-300">
-                  Read More →
-                </div>
-              </div>
-            </a>
+                <p className="mt-4 text-[15px] leading-relaxed text-ink-60">{a.excerpt}</p>
+                <span className="mt-auto pt-8 text-[13px] text-ink-80">Read article</span>
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
   )
 }
-

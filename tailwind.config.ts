@@ -12,7 +12,30 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        // headings use Inter too (Plantimeline style); `font-serif` is kept as the heading alias
+        serif: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
       colors: {
+        base: 'var(--bg)',
+        raised: 'var(--bg-2)',
+        ink: {
+          DEFAULT: 'var(--ink)',
+          80: 'var(--ink-80)',
+          60: 'var(--ink-60)',
+          45: 'var(--ink-45)',
+        },
+        line: {
+          DEFAULT: 'var(--line)',
+          2: 'var(--line-2)',
+        },
+        mars: {
+          DEFAULT: 'var(--mars)',
+          soft: 'var(--mars-soft)',
+          line: 'var(--mars-line)',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -68,6 +91,9 @@ const config: Config = {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
       },
       keyframes: {
         'accordion-down': {

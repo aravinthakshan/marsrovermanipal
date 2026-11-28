@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import PageHeader from "@/components/page-header"
 import { motion } from "framer-motion"
 import { useState } from "react"
 import { ExternalLink, Trophy, Medal, Award } from "lucide-react"
@@ -225,13 +226,13 @@ const competitionData: CompetitionCategory[] = [
 function getPositionIcon(position: string) {
   const lower = position.toLowerCase()
   if (lower.includes("1st") || lower.includes("first")) {
-    return <Trophy className="w-5 h-5 text-yellow-400" />
+    return <Trophy className="w-4 h-4 text-mars" />
   } else if (lower.includes("2nd") || lower.includes("second")) {
-    return <Medal className="w-5 h-5 text-gray-300" />
+    return <Medal className="w-4 h-4 text-ink-80" />
   } else if (lower.includes("3rd") || lower.includes("third")) {
-    return <Medal className="w-5 h-5 text-amber-600" />
+    return <Medal className="w-4 h-4 text-[#c8875e]" />
   }
-  return <Award className="w-5 h-5 text-blue-400" />
+  return <Award className="w-4 h-4 text-ink-60" />
 }
 
 function CompetitionCard({ competition, index }: { competition: Competition; index: number }) {
@@ -241,33 +242,33 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 hover:border-neutral-600 transition-all duration-300"
+      className="card group relative overflow-hidden hover:-translate-y-1"
     >
       {/* Image */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-56 overflow-hidden">
         <Image
           src={competition.image}
           alt={competition.name}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141110] via-transparent to-transparent" />
         
         {/* Position Badge */}
-        <div className="absolute top-4 right-4 flex items-center gap-2 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-full">
+        <div className="absolute top-4 right-4 flex items-center gap-2 bg-[#0b0908]/70 backdrop-blur-md border border-line px-3 py-1.5 rounded-full">
           {getPositionIcon(competition.position)}
-          <span className="text-sm font-medium text-white">{competition.position}</span>
+          <span className="text-[12px] font-medium text-ink">{competition.position}</span>
         </div>
       </div>
 
       {/* Content */}
       <div className="p-6">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xl font-bold text-white">{competition.name}</h3>
-          <span className="text-sm text-neutral-400">{competition.year}</span>
+          <h3 className="font-serif text-[24px] tracking-[-0.015em] text-ink">{competition.name}</h3>
+          <span className="font-mono text-[12px] tracking-[0.08em] text-ink-45">{competition.year}</span>
         </div>
         
-        <p className="text-sm text-neutral-400 leading-relaxed line-clamp-3 mb-4">
+        <p className="text-sm text-ink-60 leading-relaxed line-clamp-3 mb-4">
           {competition.info}
         </p>
 
@@ -278,7 +279,7 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
               href={competition.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-[13px] text-ink-80 border-b border-line-2 pb-0.5 hover:text-ink hover:border-mars transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               Website
@@ -289,7 +290,7 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
               href={competition.video}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-[13px] text-ink-80 border-b border-line-2 pb-0.5 hover:text-ink hover:border-mars transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               Video
@@ -303,16 +304,16 @@ function CompetitionCard({ competition, index }: { competition: Competition; ind
 
 function CompetitionSection({ category }: { category: CompetitionCategory }) {
   return (
-    <section className="mb-24">
+    <section className="mb-24 md:mb-32">
       {/* Header with Logo and Description */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="flex flex-col md:flex-row gap-8 mb-12 items-center"
+        className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10 md:items-center border-b border-line pb-10"
       >
-        <div className="w-32 h-32 md:w-40 md:h-40 relative flex-shrink-0 bg-white rounded-lg p-4">
+        <div className="w-24 h-24 md:w-28 md:h-28 relative flex-shrink-0 bg-[#f2ebe4] rounded-[10px] p-3">
           <Image
             src={category.logo}
             alt={category.name}
@@ -321,8 +322,8 @@ function CompetitionSection({ category }: { category: CompetitionCategory }) {
           />
         </div>
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{category.name}</h2>
-          <p className="text-neutral-400 leading-relaxed max-w-3xl">
+          <h2 className="h-section !text-[clamp(32px,4vw,52px)] text-ink mb-3">{category.name}</h2>
+          <p className="text-ink-60 leading-relaxed max-w-3xl">
             {category.description}
           </p>
         </div>
@@ -346,66 +347,35 @@ export default function CompetitionsPage() {
     : competitionData.filter(cat => cat.id === activeTab)
 
   return (
-    <main className="bg-neutral-950 min-h-screen text-white">
+    <main className="bg-base min-h-screen text-ink">
       <Header />
       
-      {/* Hero Section */}
-      <div className="pt-32 pb-16 px-6 md:px-12 text-center">
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-6xl font-bold mb-4 tracking-tight"
-        >
-          Competitions
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-neutral-400 max-w-2xl mx-auto"
-        >
-          Mars Rover Manipal has consistently been among the top rover teams globally, 
-          competing in prestigious international competitions.
-        </motion.p>
-      </div>
-
-      {/* Tab Navigation */}
-      <div className="px-6 md:px-12 mb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3"
-        >
-          <button
-            onClick={() => setActiveTab("all")}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-              activeTab === "all"
-                ? "bg-white text-black"
-                : "bg-neutral-800 text-neutral-300 hover:bg-neutral-700"
-            }`}
-          >
-            All
-          </button>
-          {competitionData.map((cat) => (
+      <PageHeader
+        eyebrow="Competitions"
+        title={<>Among the top rover teams <span className="text-mars">in the world.</span></>}
+        lead="Since 2016 we have competed at the most demanding international rover and design challenges, from the Utah desert to the European Rover Challenge."
+      >
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by competition">
+          {[{ id: "all", name: "All" }, ...competitionData].map((cat) => (
             <button
               key={cat.id}
+              role="tab"
+              aria-selected={activeTab === cat.id}
               onClick={() => setActiveTab(cat.id)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`h-9 rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
                 activeTab === cat.id
-                  ? "bg-white text-black"
-                  : "bg-neutral-800 text-neutral-300 hover:bg-neutral-700"
+                  ? "bg-ink text-[#0b0908]"
+                  : "border border-line-2 text-ink-80 hover:border-ink-45 hover:text-ink"
               }`}
             >
               {cat.name}
             </button>
           ))}
-        </motion.div>
-      </div>
+        </div>
+      </PageHeader>
 
       {/* Competitions Content */}
-      <div className="px-6 md:px-12 max-w-7xl mx-auto">
+      <div className="wrap pt-16 md:pt-24 pb-8">
         {filteredCategories.map((category) => (
           <CompetitionSection key={category.id} category={category} />
         ))}

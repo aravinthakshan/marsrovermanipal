@@ -1,29 +1,103 @@
 import Image from "next/image"
+import Link from "next/link"
+import Reveal from "./reveal"
+
+const disciplines = [
+  {
+    n: "01",
+    title: "Mechanical",
+    body: "Chassis, suspension and robotic arm, designed and manufactured in our own workshop.",
+  },
+  {
+    n: "02",
+    title: "Electronics & control",
+    body: "Power systems, custom PCBs, motor control and the communication link to base station.",
+  },
+  {
+    n: "03",
+    title: "AI & autonomy",
+    body: "Perception, localisation and navigation so the rover can traverse terrain on its own.",
+  },
+  {
+    n: "04",
+    title: "Life science",
+    body: "Sample collection and on-board analysis for the science missions of each challenge.",
+  },
+]
 
 export default function Featured() {
   return (
-    <div id="featured-section" className="flex flex-col lg:flex-row lg:justify-between lg:items-center min-h-screen px-6 py-12 lg:py-0 bg-white">
-      <div className="flex-1 h-[400px] lg:h-[800px] mb-8 lg:mb-0 lg:order-2">
-        <Image
-          src="/images/woman-horse.jpg"
-          alt="Woman on horse in countryside"
-          width={600}
-          height={800}
-          className="w-full h-full object-cover"
-        />
+    <section id="about" className="relative z-20 -mt-px rounded-t-[20px] md:rounded-t-[28px] bg-base py-24 md:py-36 scroll-mt-16 shadow-[0_-40px_80px_rgba(0,0,0,0.55)]">
+      <div className="wrap">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <p className="eyebrow mb-6 flex items-center gap-3">
+                <span className="h-px w-6 bg-mars" />
+                About us
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="h-section">A student team building rovers for Mars.</h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="lead mt-8">
+                Mars Rover Manipal is a multi-disciplinary student team from Manipal Academy of Higher
+                Education (MAHE). We design and build next-generation rovers for exploring extraterrestrial
+                environments, and study how robotics can serve interplanetary missions.
+              </p>
+              <p className="lead mt-5">
+                Every year we compete at the University Rover Challenge, organised by the Mars Society in
+                Utah. At URC 2019 we finished 8th of 84 teams worldwide and 1st among Asian teams. The team
+                pushes students past the classroom into hands-on engineering, and runs research on the role
+                of rovers in future Mars missions.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+              <Link href="/team" className="link-arrow">
+                Meet the team <span aria-hidden>→</span>
+              </Link>
+              <Link href="/research" className="link-arrow">
+                Our research <span aria-hidden>→</span>
+              </Link>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-7">
+            <Reveal y={28}>
+              <figure>
+                <div className="relative aspect-[4/5] sm:aspect-[5/4] overflow-hidden rounded-[10px] border border-line">
+                  <Image
+                    src="/site/rover-desert.jpg"
+                    alt="The Mars Rover Manipal rover on a desert test course"
+                    fill
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="eyebrow mt-4 flex justify-between gap-4">
+                  <span>Field trials</span>
+                  <span className="text-ink-45">Mars Desert Research Station, Utah</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 border-t border-line">
+              {disciplines.map((d, i) => (
+                <Reveal
+                  key={d.n}
+                  delay={0.06 * i}
+                  className={`py-8 border-b border-line ${i % 2 === 0 ? "sm:pr-8" : "sm:pl-8 sm:border-l"}`}
+                >
+                  <p className="font-mono text-[11px] tracking-[0.14em] text-mars">{d.n}</p>
+                  <h3 className="mt-4 text-[19px] font-medium tracking-[-0.01em]">{d.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-60">{d.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="flex-1 text-left lg:h-[800px] flex flex-col justify-center lg:mr-12 lg:order-1">
-        <h3 className="uppercase mb-6 text-3xl md:text-4xl lg:text-5xl font-bold text-black">ABOUT US</h3>
-        <p className="text-base lg:text-lg mb-4 text-black">
-          Mars Rover Manipal is a multi-disciplinary student team from Manipal Academy of Higher Education (MAHE) striving to design and build next generation rovers for exploration of extraterrestrial environments and focus on applications of robotics in interplanetary missions.
-        </p>
-        <p className="text-base lg:text-lg mb-8 text-black">
-          We participate in the annual University Rover Challenge (URC) organized by the Mars Society, USA. In URC 2019, our team finished 8th out of 84 teams across the globe and stood 1st among the Asian teams. Since our inception, the team has provided a platform to aspiring engineering students by pushing them beyond the theoretical knowledge they gain in classrooms to inculcate technical and practical skills. The team is also working on research related to the role of a rover in the field of space exploration and future Mars missions.
-        </p>
-        <button className="bg-black text-white border-2 border-black px-6 py-3 text-sm font-semibold tracking-wider transition-all duration-300 hover:bg-white hover:text-black hover:border-black hover:scale-105 hover:shadow-xl cursor-pointer w-fit">
-          LEARN MORE
-        </button>
-      </div>
-    </div>
+    </section>
   )
 }

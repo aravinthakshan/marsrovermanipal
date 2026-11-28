@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import PageHeader from "@/components/page-header"
 import { motion } from "framer-motion"
 import { Trophy, Medal, Award, Star } from "lucide-react"
 
@@ -90,15 +91,15 @@ const achievements = [
 function getPositionIcon(position: string, highlight: boolean) {
   const lower = position.toLowerCase()
   if (lower.includes("1st") && !lower.includes("asia")) {
-    return <Trophy className="w-6 h-6 text-yellow-400" />
+    return <Trophy className="w-5 h-5 text-mars" />
   } else if (lower.includes("1st in asia") || lower.includes("2nd")) {
-    return <Medal className="w-6 h-6 text-gray-300" />
+    return <Medal className="w-5 h-5 text-ink-80" />
   } else if (lower.includes("3rd")) {
-    return <Medal className="w-6 h-6 text-amber-600" />
+    return <Medal className="w-5 h-5 text-[#c8875e]" />
   } else if (highlight) {
-    return <Star className="w-6 h-6 text-yellow-400" />
+    return <Star className="w-5 h-5 text-mars" />
   }
-  return <Award className="w-6 h-6 text-blue-400" />
+  return <Award className="w-5 h-5 text-ink-60" />
 }
 
 function AchievementCard({ achievement, index }: { achievement: typeof achievements[0]; index: number }) {
@@ -108,15 +109,15 @@ function AchievementCard({ achievement, index }: { achievement: typeof achieveme
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className={`group relative flex items-center gap-6 p-6 border transition-all duration-300 ${
+      className={`group relative flex items-center gap-4 sm:gap-6 p-5 sm:p-6 rounded-[10px] overflow-hidden border transition-all duration-300 ${
         achievement.highlight
-          ? "border-yellow-500/50 bg-yellow-500/5 hover:bg-yellow-500/10"
-          : "border-neutral-800 hover:border-neutral-600 bg-neutral-900/50 hover:bg-neutral-900"
+          ? "border-mars-line bg-mars-soft"
+          : "border-line hover:border-line-2 bg-raised"
       }`}
     >
       {/* Year */}
       <div className="flex-shrink-0 w-16 text-center">
-        <span className="font-mono text-2xl font-bold text-neutral-500">{achievement.year}</span>
+        <span className="font-mono text-[14px] tracking-[0.06em] text-ink-45">{achievement.year}</span>
       </div>
 
       {/* Icon */}
@@ -126,15 +127,15 @@ function AchievementCard({ achievement, index }: { achievement: typeof achieveme
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <h3 className="text-lg font-semibold text-white truncate">{achievement.competition}</h3>
-        <p className={`text-sm font-medium ${achievement.highlight ? "text-yellow-400" : "text-neutral-400"}`}>
+        <h3 className="font-serif text-[19px] sm:text-[22px] leading-tight tracking-[-0.01em] text-ink">{achievement.competition}</h3>
+        <p className={`text-sm font-medium ${achievement.highlight ? "text-mars" : "text-ink-60"}`}>
           {achievement.position}
         </p>
       </div>
 
       {/* Highlight indicator */}
       {achievement.highlight && (
-        <div className="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-t-yellow-500/30 border-l-[40px] border-l-transparent" />
+        <div className="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-t-[rgb(226_116_67/0.35)] border-l-[40px] border-l-transparent" />
       )}
     </motion.div>
   )
@@ -142,57 +143,39 @@ function AchievementCard({ achievement, index }: { achievement: typeof achieveme
 
 export default function IRCPage() {
   return (
-    <main className="bg-neutral-950 min-h-screen text-white">
+    <main className="bg-base min-h-screen text-ink">
       <Header />
 
-      {/* Hero Section */}
-      <div className="pt-32 pb-16 px-6 md:px-12">
-        <div className="max-w-6xl mx-auto">
+      <PageHeader
+        eyebrow="IRC 2026"
+        title={<>International <span className="text-mars">Rover Challenge.</span></>}
+        lead="A global space robotics competition by the Space Robotics Society (SPROS). University teams conceptualise, design, build and operate next-generation rovers in simulated Martian conditions."
+      >
+        <div className="inline-flex items-center gap-3 rounded-full border border-line py-1.5 pl-1.5 pr-4">
+          <span className="relative h-8 w-8 overflow-hidden rounded-full bg-[#f2ebe4]">
+            <Image src="/comp_logo/SPROS_IRC_logo.png" alt="" fill className="object-contain p-1" />
+          </span>
+          <span className="text-[13px] text-ink-80">Space Robotics Society (SPROS)</span>
+        </div>
+      </PageHeader>
+
+      <div className="pt-16 md:pt-24 pb-16">
+        <div className="wrap">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col md:flex-row items-center gap-8 mb-12"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
+            className="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8"
           >
-            {/* Logo */}
-            <div className="w-40 h-40 md:w-48 md:h-48 relative flex-shrink-0 bg-white rounded-2xl p-4">
-              <Image
-                src="/comp_logo/SPROS_IRC_logo.png"
-                alt="IRC Logo"
-                fill
-                className="object-contain p-2"
-              />
-            </div>
-
-            {/* Title */}
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight text-center md:text-left">
-                International Rover Challenge
-              </h1>
-              <p className="text-xl text-neutral-400 text-center md:text-left">
-                Space Robotics Society (SPROS)
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-16"
-          >
-            <p className="text-lg text-neutral-300 leading-relaxed max-w-4xl">
-              The International Rover Challenge (IRC), organized by the Space Robotics Society (SPROS), 
-              is a global space robotics competition that challenges university teams to conceptualize, 
-              design, develop, and operate next-generation rovers in simulated Martian conditions.
+            <p className="eyebrow lg:col-span-3 flex items-center gap-3 self-start">
+              <span className="h-px w-6 bg-mars" />
+              Why we compete
             </p>
-            <p className="text-lg text-neutral-400 leading-relaxed max-w-4xl mt-4">
-              The competition provides students with a real-world, interdisciplinary engineering experience, 
-              integrating mechanical, electrical, software, and life sciences with essential soft skills 
-              such as project management, systems engineering, and business planning. Through IRC, our team 
-              applies theoretical knowledge to practical problem-solving, contributing innovative rover designs, 
-              mission strategies, and scientific systems aimed at advancing autonomous planetary exploration.
+            <p className="lg:col-span-9 font-serif text-[24px] md:text-[32px] leading-[1.3] tracking-[-0.012em] text-ink-80 text-pretty">
+              IRC gives students a real, interdisciplinary engineering experience: mechanical, electrical,
+              software and life sciences, alongside project management, systems engineering and business
+              planning. It is where our rover designs, mission strategies and science systems meet the field.
             </p>
           </motion.div>
 
@@ -201,23 +184,23 @@ export default function IRCPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
+            className="grid grid-cols-2 md:grid-cols-4 border-y border-line mb-4"
           >
-            <div className="bg-neutral-900 border border-neutral-800 p-6 text-center">
-              <div className="text-4xl font-bold text-yellow-400 mb-2">4</div>
-              <div className="text-sm text-neutral-400 uppercase tracking-wider">1st Place Wins</div>
+            <div className="py-8 px-5 md:px-6 border-line [&:not(:first-child)]:border-l max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(n+3)]:border-t">
+              <div className="font-serif text-[44px] md:text-[56px] leading-none tracking-[-0.02em] text-mars mb-3">4</div>
+              <div className="eyebrow">1st Place Wins</div>
             </div>
-            <div className="bg-neutral-900 border border-neutral-800 p-6 text-center">
-              <div className="text-4xl font-bold text-white mb-2">13+</div>
-              <div className="text-sm text-neutral-400 uppercase tracking-wider">Competitions</div>
+            <div className="py-8 px-5 md:px-6 border-line [&:not(:first-child)]:border-l max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(n+3)]:border-t">
+              <div className="font-serif text-[44px] md:text-[56px] leading-none tracking-[-0.02em] text-ink mb-3">13+</div>
+              <div className="eyebrow">Competitions</div>
             </div>
-            <div className="bg-neutral-900 border border-neutral-800 p-6 text-center">
-              <div className="text-4xl font-bold text-white mb-2">9+</div>
-              <div className="text-sm text-neutral-400 uppercase tracking-wider">Years of Excellence</div>
+            <div className="py-8 px-5 md:px-6 border-line [&:not(:first-child)]:border-l max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(n+3)]:border-t">
+              <div className="font-serif text-[44px] md:text-[56px] leading-none tracking-[-0.02em] text-ink mb-3">9+</div>
+              <div className="eyebrow">Years of Excellence</div>
             </div>
-            <div className="bg-neutral-900 border border-neutral-800 p-6 text-center">
-              <div className="text-4xl font-bold text-white mb-2">Top 10</div>
-              <div className="text-sm text-neutral-400 uppercase tracking-wider">Consistently</div>
+            <div className="py-8 px-5 md:px-6 border-line [&:not(:first-child)]:border-l max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(n+3)]:border-t">
+              <div className="font-serif text-[44px] md:text-[56px] leading-none tracking-[-0.02em] text-ink mb-3">Top 10</div>
+              <div className="eyebrow">Consistently</div>
             </div>
           </motion.div>
         </div>
@@ -229,10 +212,10 @@ export default function IRCPage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="px-6 md:px-12 mb-24"
+        className="mb-24 md:mb-32"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="relative w-full overflow-hidden rounded-lg border border-neutral-800">
+        <div className="wrap">
+          <div className="relative w-full overflow-hidden rounded-[10px] border border-line">
             <Image
               src="/irc-mit.png"
               alt="Mars Rover Manipal Team at IRC"
@@ -242,15 +225,15 @@ export default function IRCPage() {
               priority
             />
           </div>
-          <p className="text-center text-sm text-neutral-400 mt-4">
+          <p className="eyebrow mt-4">
             Mars Rover Manipal — IRC Champions
           </p>
         </div>
       </motion.div>
 
       {/* Achievements Section */}
-      <div className="px-6 md:px-12 pb-24">
-        <div className="max-w-4xl mx-auto">
+      <div className="pb-24 md:pb-32">
+        <div className="wrap max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -258,13 +241,13 @@ export default function IRCPage() {
             transition={{ duration: 0.8 }}
             className="mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Achievements</h2>
-            <p className="text-neutral-400">
+            <h2 className="h-section mb-4">Our achievements</h2>
+            <p className="text-ink-60">
               A legacy of excellence in international rover competitions
             </p>
           </motion.div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {achievements.map((achievement, index) => (
               <AchievementCard key={index} achievement={achievement} index={index} />
             ))}
